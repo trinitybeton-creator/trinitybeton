@@ -775,7 +775,7 @@ function pinScreen(want,setup){setRole('buyer');$('#nav').hidden=true;$('#cb').h
   $('#pgo').onclick=go;$('#p0').onkeydown=e=>{if(e.key==='Enter'&&!setup)go()};$('#p0').focus()}
 async function start(){
   if(!GS){const q=location.search.match(/role=(staff|buyer|supir)/);setRole(q?q[1]:'owner');route();goLocal();return}
-  const v=API?String(new URLSearchParams(location.search).get('v')||'').toLowerCase():await new Promise(r=>{try{google.script.url.getLocation(l=>r(String((l.parameter&&l.parameter.v)||'').toLowerCase()))}catch(e){r('')}});
+  const v=API?String(new URLSearchParams(location.search).get('v')||({owner:'owner',produksi:'produksi',supir:'antar'})[location.hostname.split('.')[0]]||'').toLowerCase():await new Promise(r=>{try{google.script.url.getLocation(l=>r(String((l.parameter&&l.parameter.v)||'').toLowerCase()))}catch(e){r('')}});
   WANT=['owner','admin','kasir'].includes(v)?'owner':['produksi','staff'].includes(v)?'staff':['antar','supir','kirim'].includes(v)?'supir':'buyer';
   if(WANT==='buyer'){PIN='';return enter('buyer')}
   try{PIN=localStorage.getItem('tb-pin-'+WANT)||''}catch(e){PIN=''}
